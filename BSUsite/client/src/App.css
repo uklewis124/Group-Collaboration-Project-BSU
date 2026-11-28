@@ -6,37 +6,10 @@ body {
   text-align: center;
 }
 
-.header {
-  background-color: #3755DB;
-  color: white;
-  padding: 45px;
-  text-align: center;
-}
-
-.header nav a {
-  color: white;
-  margin-right: 20px;
-  text-decoration: none;
-}
-
 main {
   padding: 20px;
 }
-.card {
-  background-color: white;
-  border: 2px solid #252525;
-  border-radius: 20px;
-  padding: 0px;
-  margin-bottom: 20px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-  max-width: 400px;
-  text-align: center;
-}
-.event-list {
-  display: grid;
-  gap: 20px;
-}
+
 
 @media (min-width: 600px) {
   .event-list {
