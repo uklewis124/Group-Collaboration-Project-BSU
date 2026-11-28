@@ -36,8 +36,8 @@ Bath Spa University students, especially new students, who want an easy way to s
 ## Team & Contributions
 
 | Name | Contribution |
-|---|---|
-| *Your name* | *e.g. React components, styling, database and API* |
+
+| Ildi | React components, CSS |
 
 
 
