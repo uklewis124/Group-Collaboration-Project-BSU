@@ -26,10 +26,10 @@ function App() {
               />
             </div>
             <div className="more-events">
-  <p>Want to see everything that's on?</p>
-  <button onClick={() => setPage("events")}>See all Events</button>
-</div>
-<h2>Coming up</h2>
+              <p>Want to see everything that's on?</p>
+              <button onClick={() => setPage("events")}>See all Events</button>
+            </div>
+            <h2>Coming up</h2>
             <div className="event-list">
               <EventCard title="Freshers Fair" date="24 Nov" location="Main Hall" />
               <EventCard title="Society Social" date="1 Dec" location="Student Hall" />

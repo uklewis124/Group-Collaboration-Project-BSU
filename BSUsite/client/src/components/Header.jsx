@@ -12,10 +12,10 @@ function Header({ setPage }) {
           <h1>Bath Spa Students' Union</h1>
           <nav>
             <a href="#" onClick={(e) => { e.preventDefault(); setPage("home"); }}>Home</a>
-<a href="#" onClick={(e) => { e.preventDefault(); setPage("events"); }}>Events</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); setPage("events"); }}>Events</a>
           </nav>
         </div>
-      </div> 
+      </div>
     </header>
   );
 }
