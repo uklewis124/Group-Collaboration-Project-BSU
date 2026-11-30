@@ -30,7 +30,7 @@ function Events() {
           <EventCard
             key={e._id}
             title={e.title}
-            date={e.date}
+            date={new Date(e.timestamp).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
             location={e.location}
           />
         ))}

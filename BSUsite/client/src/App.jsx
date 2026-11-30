@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./App.css";
 import Header from "./components/Header";
 import EventCard from "./components/EventCard";
@@ -7,6 +7,14 @@ import Events from "./components/Events";
 
 function App() {
   const [page, setPage] = useState("home");
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/api/events")
+      .then((res) => res.json())
+      .then((data) => setEvents(data.slice(0, 3)))
+      .catch(() => setEvents([]));
+  }, []);
 
   return (
     <div>
@@ -32,10 +40,15 @@ function App() {
             </div>
             <h2>Coming up</h2>
             <div className="event-list">
-              <EventCard title="Freshers Fair" date="24 Nov" location="Main Hall" />
-              <EventCard title="Society Social" date="1 Dec" location="Student Hall" />
-              <EventCard title="Open Mic Night" date="5th Dec" location="SU bar" />
-            </div>
+            {events.map((e) => (
+  <EventCard
+    key={e._id}
+    title={e.title}
+
+    date={new Date(e.timestamp).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+    location={e.location}
+  />
+))} </div>
           </>
         )}
 
