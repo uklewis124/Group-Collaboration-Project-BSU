@@ -39,6 +39,7 @@ Bath Spa University students, especially new students, who want an easy way to s
 | Name | Contribution |
 
 | Ildi | React components, CSS |
+
 | Lewis | React components (Event Management), Backend |
 
 
