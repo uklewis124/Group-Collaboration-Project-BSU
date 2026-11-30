@@ -12,6 +12,7 @@ function Events() {
       .then((data) => {
         setEvents(data);
         setLoading(false);
+        console.log(events);
       })
       .catch(() => {
         setError("Could not load events");
@@ -30,8 +31,10 @@ function Events() {
           <EventCard
             key={e._id}
             title={e.title}
-            date={e.date}
+            timestamp={e.timestamp}
             location={e.location}
+            description={e.description}
+            whoBy={e.whoBy}
           />
         ))}
       </div>

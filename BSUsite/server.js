@@ -11,6 +11,14 @@ import {
   getSocietyById,
   getAllSocieties
 } from "./database-models/society.js";
+import {
+  createEvent,
+  getEventById,
+  deleteEvent,
+  modifyEvent,
+  getAllEvents,
+  getThreeEvents
+} from "./database-models/event.js";
 import morgan from 'morgan';
 
 // I added "morgan" from an external npm repo. it will basically just say when people send requests to the server.
@@ -34,6 +42,13 @@ deleteSociety(app);
 modifySociety(app);
 getSocietyById(app)
 getAllSocieties(app);
+createEvent(app);
+getEventById(app);
+modifyEvent(app);
+getThreeEvents(app);
+modifyEvent(app);
+getAllEvents(app);
+deleteEvent(app);
 
 // test the route — visit /api/health to confirm
 app.get('/api/health', (req, res) => {

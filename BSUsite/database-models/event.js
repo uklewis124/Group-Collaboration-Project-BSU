@@ -154,7 +154,30 @@ export function getEventById(app) {
 export function getAllEvents(app) {
   app.get('/api/events', async (req, res) => {
     try {
-      return res.status(200).json(["WARNING: You should not use this endpoint for production. This endpoint will be disabled. This endpoint is dangerous.", await Event.find()])
+      return res.status(200).json(await Event.find({ timestamp: {$gte: new Date()}}).sort({ timestamp: 1, _id: 1 }))
+    } catch (e) {
+      return res.status(500).json({
+        "error": "Unknown error occured while trying to get events",
+        "details": e.stack,
+      })
+    }
+  })
+}
+
+export function getThreeEvents(app) {
+  app.get('/api/events/soonest-three', async (req, res) => {
+    try {
+      const events = await Event.find({
+        timestamp: {$gte: new Date()}  // Only list events that are in the future
+      })
+        .sort({ timestamp: 1, _id: 1 })
+        .limit(3);
+
+      if (events) {
+        return res.status(200).json(events);
+      } else {
+        return res.status(404).json({"error": "Events not found"})
+      }
     } catch (e) {
       return res.status(500).json({
         "error": "Unknown error occured while trying to get events",

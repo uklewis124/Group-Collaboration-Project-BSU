@@ -1,11 +1,14 @@
 import React from "react";
 import './EventCard.css';
 
-function EventCard({ title, date, location }) {
+function EventCard({ title, description, timestamp, whoBy, location }) {
+    timestamp = new Date(timestamp);
     return (
         <div className="card">
             <h3>{title}</h3>
-            <p>{date} - {location}</p>
+            <p>{description}</p>
+            <p>{timestamp.toLocaleString("en-GB")} - {location}</p>
+            <p>by {whoBy}</p>
         </div>
     );
 }
