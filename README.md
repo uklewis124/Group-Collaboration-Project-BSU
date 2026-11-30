@@ -20,6 +20,7 @@ Bath Spa University students, especially new students, who want an easy way to s
 - **Database-driven events** – event data is stored in MongoDB and loaded from the server, so events can be updated without changing the code
 - **Reusable components** – `Header` and `EventCard` components, each with their own styles
 - **Add an event** – a form that lets Students' Union staff create new events
+- **CRUD Functionality** - Ability to create, read, update and delete events
 
 ## Technologies
 
@@ -38,6 +39,7 @@ Bath Spa University students, especially new students, who want an easy way to s
 | Name | Contribution |
 
 | Ildi | React components, CSS |
+| Lewis | React components (Event Management), Backend |
 
 
 
