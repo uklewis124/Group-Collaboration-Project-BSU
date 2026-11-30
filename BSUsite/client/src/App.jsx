@@ -3,6 +3,7 @@ import "./App.css";
 import Header from "./components/Header";
 import EventCard from "./components/EventCard";
 import students from "./assets/bsu-students.png";
+import Events from "./components/Events";
 
 function App() {
   const [page, setPage] = useState("home");
@@ -38,7 +39,8 @@ function App() {
           </>
         )}
 
-        {page === "events" && <h2>Events page</h2>}
+        {page === "events" && <Events />
+        }
       </main>
     </div>
   );
