@@ -24,7 +24,12 @@ Restart the server after changing `.env`.
 ### Connecting MongoDB
 
 1. Put your connection string in `.env` as `MONGODB_URI=my_connection_string` (without quotes)
-2. Uncomment the `mongoose.connect(...)` block in `server.js`.
+2. Run the app from the `BSUsite` directory. The server connects to MongoDB before listening for requests. If the connection fails, it prints the connection error and exits.
+3. Visit `/api/health/database` to check the connection. It pings MongoDB and returns `200` when available or `503` when disconnected or the ping fails.
+
+For MongoDB Atlas, ensure the cluster is running, your current public IP is allowed under **Network Access**, and the URI contains valid **Database Access** user credentials.
+
+If startup reports `querySrv ETIMEOUT` or `querySrv ECONNREFUSED`, DNS cannot resolve the Atlas SRV record. Check DNS, VPN, and firewall settings, or get the standard `mongodb://` connection string from Atlas. A standard Atlas URI must preserve TLS, replica set, and authentication options. Do not disable TLS to work around a connection failure.
 
 ### Scripts
 

@@ -129,7 +129,7 @@ export function getUserById(app) {
 export function getAllUsers(app) {
   app.get('/api/users', async (req, res) => {
     try {
-      return res.status(200).json(await User.find())
+      return res.status(200).json(["WARNING: You should not use this endpoint for production. This endpoint will be disabled. This endpoint is dangerous.", await User.find()])
     } catch (e) {
       return res.status(500).json({
         "error": "Unknown error occured while trying to get users",
