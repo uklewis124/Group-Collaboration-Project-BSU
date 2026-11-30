@@ -46,13 +46,19 @@ function App() {
         }
 
         {page === "admin" && currentEventId === null && (
-          <Admin onSelectEvent={setCurrentEventId} />
+          <Admin onSelectEvent={setCurrentEventId} onCreateEvent={() => setPage("create-event")} />
         )}
 
         {page === "admin" && currentEventId !== null && (
           <EventEditor
             eventId={currentEventId}
             onBack={() => {setCurrentEventId(null)}}
+          />
+        )}
+
+        {page === "create-event" && (
+          <EventEditor
+            onBack={() => setPage("admin")}
           />
         )}
       </main>

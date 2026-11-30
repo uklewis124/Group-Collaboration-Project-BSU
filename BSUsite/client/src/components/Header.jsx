@@ -13,7 +13,7 @@ function Header({ setPage }) {
           <nav>
             <a href="#" onClick={(e) => { e.preventDefault(); setPage("home"); }}>Home</a>
             <a href="#" onClick={(e) => { e.preventDefault(); setPage("events"); }}>Events</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); setPage("admin"); }}>Admin</a>/
+            <a href="#" onClick={(e) => { e.preventDefault(); setPage("admin"); }}>Admin</a>
           </nav>
         </div>
       </div>

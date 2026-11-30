@@ -2,13 +2,20 @@ import React, {useEffect, useState} from "react";
 
 export default function EventEditor({ eventId, onBack }) {
 
-  const [event, setEvent] = React.useState(null);
-  const [loading, setLoading] = useState(true);
+  const [event, setEvent] = React.useState(eventId ? null : {
+    title: "",
+    description: "",
+    timestamp: "",
+    location: "",
+    whoBy: "",
+  });
+  const [loading, setLoading] = useState(Boolean(eventId));
   const [error, setError] = React.useState(null);
   const [saving, setSaving] = React.useState(false);
   const [message, setMessage] = React.useState("");
 
   useEffect(() => {
+    if (!eventId) return;
     fetch(`http://localhost:3000/api/event/${eventId}`)
       .then((res) => {
         if (!res.ok) {
@@ -24,7 +31,7 @@ export default function EventEditor({ eventId, onBack }) {
         setError("Could not load event");
         setLoading(false);
       });
-  }, []);
+  }, [eventId]);
 
   if (loading) return <p>Loading event...</p>;
   if (!event) return <p>{error || "Event not found"}</p>;
@@ -65,16 +72,30 @@ export default function EventEditor({ eventId, onBack }) {
       return;
     }
 
+    if (!event.id) {
+      const date = new Date(event.timestamp);
+
+      if (Number.isNaN(date.getTime())) {
+        setError("Please enter a valid date or time.");
+        return;
+      }
+
+      changes.timestamp = date.toISOString();
+    }
+
     setSaving(true);
 
     try {
-      const response = await fetch(`/api/event/${eventId}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(changes)
-      })
+      const response = await fetch(
+        eventId ? `/api/event/${eventId}` : "/api/event",
+        {
+          method: eventId ? "PATCH" : "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(changes),
+        }
+      );
 
       const updatedEvent = await response.json();
 
@@ -82,10 +103,45 @@ export default function EventEditor({ eventId, onBack }) {
         throw new Error(updatedEvent.error || "Could not save changes");
       }
 
-      setEvent(updatedEvent);
-      setMessage("Changes saved.");
+      if (eventId) {
+        setEvent(updatedEvent);
+        setMessage("Changes saved.");
+      } else {
+        onBack();
+      }
     } catch (error) {
-      setError(error);
+      setError(error.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleDelete() {
+    if (saving) return;
+
+    const confirmed = window.confirm(
+      `Delete "${event.title}"? This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    setError(null);
+    setMessage("");
+    setSaving(true);
+
+    try {
+      const response = await fetch(`/api/event/${eventId}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || "Could not delete event");
+      }
+
+      onBack();
+    } catch (error) {
+      setError(error.message);
     } finally {
       setSaving(false);
     }
@@ -93,7 +149,7 @@ export default function EventEditor({ eventId, onBack }) {
 
   return (
     <section>
-      <button type="button" onClick={onBack}>See All Events</button>
+      <button type="button" onClick={onBack} disabled={saving}>See All Events</button>
 
       <h2>Edit event</h2>
       <p>Selected event: {eventId}</p>
@@ -110,7 +166,30 @@ export default function EventEditor({ eventId, onBack }) {
         <input id="location" type="text" value={event.location} onChange={handleChange} required/>
         <label for="whoBy">Who is running the event?</label>
         <input id="whoBy" type="text" value={event.whoBy} onChange={handleChange} required/>
-        <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
+        {!eventId && (
+          <div>
+            <label for="timestamp">Date and time</label>
+            <input
+              id="timestamp"
+              type="datetime-local"
+              value={event.timestamp}
+              onChange={handleChange}
+              required
+            />
+          </div>
+        )}
+        <button type="submit" disabled={saving}>
+          {saving ? "Please wait..." : eventId ? "Save" : "Create event"}
+        </button>
+        {eventId && (
+          <button
+            type="button"
+            onClick={handleDelete}
+            disabled={saving}
+          >
+            Delete event
+          </button>
+        )}
       </form>
     </section>
   )
