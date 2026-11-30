@@ -4,9 +4,12 @@ import Header from "./components/Header";
 import EventCard from "./components/EventCard";
 import students from "./assets/bsu-students.png";
 import Events from "./components/Events";
+import Admin from "./components/Admin";
+import EventEditor from "./components/EventEditor.jsx";
 
 function App() {
   const [page, setPage] = useState("home");
+  const [currentEventId, setCurrentEventId] = useState(null);
 
   return (
     <div>
@@ -41,6 +44,23 @@ function App() {
 
         {page === "events" && <Events />
         }
+
+        {page === "admin" && currentEventId === null && (
+          <Admin onSelectEvent={setCurrentEventId} onCreateEvent={() => setPage("create-event")} />
+        )}
+
+        {page === "admin" && currentEventId !== null && (
+          <EventEditor
+            eventId={currentEventId}
+            onBack={() => {setCurrentEventId(null)}}
+          />
+        )}
+
+        {page === "create-event" && (
+          <EventEditor
+            onBack={() => setPage("admin")}
+          />
+        )}
       </main>
     </div>
   );
